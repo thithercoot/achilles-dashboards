@@ -81,7 +81,7 @@ const X0=9.5*3600,X1=16.5*3600;
 // ---- equity series
 let eq=D.start_equity,pts=[[X0,eq]],marks=[];
 T.forEach(t=>{const before=eq;eq=Math.round((eq+(t.pnl||0))*100)/100;t.eqBefore=before;t.eqAfter=eq;});
-const lastSec=Math.max(sec((D.last_checked||'').slice(11,19))||0,...T.map(t=>t.xs||0));
+const lastSec=Math.max(sec((D.last_checked||'').slice(11,19))||0,sec(D.bars_through)||0,...T.map(t=>t.xs||0));
 const realized=D.realized,final=D.equity;
 const isFinal=lastSec>=16*3600+30*60;
 $('pill').textContent=isFinal?'Final':'Preliminary · data as of '+hm(lastSec)+' ET';$('pill').className='pill '+(isFinal?'final':'prelim');
