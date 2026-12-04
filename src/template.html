@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achilles · MNQ paper session · Fri Dec 4, 2026</title>
+<style>
+:root{--bg:#000;--navy:#0a1226;--navy2:#0e1a36;--line:#1b2a4d;--txt:#e6edf7;--mut:#8a9bbd;--teal:#2dd4bf;--rose:#fb7185;--amber:#fbbf24;--blue:#60a5fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 2px}h2{font-size:17px;margin:34px 0 10px;letter-spacing:.3px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sub{color:var(--mut);font-size:13px}.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line);background:var(--navy2);margin-left:8px;vertical-align:middle}
+.pill.final{color:var(--teal);border-color:#14574f}.pill.prelim{color:var(--amber);border-color:#6b4f10}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.card{background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.6px}.kpi .v{font-size:22px;font-weight:700;margin-top:2px}
+.pos{color:var(--teal)}.neg{color:var(--rose)}.mut{color:var(--mut)}
+svg{width:100%;height:auto;display:block;background:var(--navy);border:1px solid var(--line);border-radius:10px}
+svg text{fill:var(--mut);font-size:11px;font-family:inherit}svg .lab{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:12px;margin:6px 2px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;background:var(--navy);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--navy2);color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}.tw{overflow-x:auto}td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:5px;font-size:11px;font-weight:600}.tag.long{background:#0b3a36;color:var(--teal)}.tag.short{background:#401a24;color:var(--rose)}
+.tag.Sophia{background:#14284d;color:var(--blue)}.tag.Standard{background:#1d2742;color:var(--txt)}.tag.Today{background:#3a2c0a;color:var(--amber)}.tag.Filter{background:#2a1d42;color:#c4b5fd}.tag.Data,.tag.Chart{background:#0b3a36;color:var(--teal)}.tag.hard,.tag.Hard{background:#401a24;color:var(--rose)}
+.j{border-left:3px solid var(--line);margin:12px 0}.j.long{border-left-color:var(--teal)}.j.short{border-left-color:var(--rose)}.j.skip{border-left-color:#475569}
+.j .hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-weight:600}
+.j dl{margin:6px 0;display:grid;grid-template-columns:130px 1fr;gap:4px 12px}.j dt{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding-top:2px}.j dd{margin:0}
+.src{color:var(--mut);font-size:11px;margin-top:6px}
+.grid2{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid2{grid-template-columns:1fr}.j dl{grid-template-columns:1fr}}
+.p{display:grid;grid-template-columns:auto 190px 1fr;gap:4px 12px;padding:7px 0;border-bottom:1px solid var(--line)}.p:last-child{border:0}.p b{font-weight:600}
+@media(max-width:700px){.p{grid-template-columns:auto 1fr}.p span.d{grid-column:1/-1}}
+#tip{position:fixed;pointer-events:none;background:#0b1630;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;max-width:320px;display:none;z-index:9;white-space:pre-line}
+a{color:var(--blue)}footer{margin-top:40px;color:var(--mut);font-size:12px}
+.warn{background:#3a2c0a;color:var(--amber);padding:8px 12px;border-radius:8px;margin:10px 0;font-size:13px}
+</style></head><body><div class="wrap">
+<h1>Achilles · MNQ paper session <span id="pill" class="pill"></span></h1>
+<div class="sub">Friday Dec 4, 2026 · all times ET · TradingView Paper Trading, $50,000 account · Wall Street Sophia support/resistance strategy mapped from QQQ to MNQZ6</div>
+<div id="warn"></div>
+<div class="kpis" id="kpis"></div>
+
+<h2>Equity curve</h2>
+<div id="eq"></div>
+<div class="legend"><span><i style="background:var(--teal)"></i>long entry ▲ / win</span><span><i style="background:var(--rose)"></i>short entry ▼ / loss</span><span>● exit with trade P&amp;L · line = realized equity (steps at each exit)</span></div>
+
+<h2>Realized P&amp;L progression</h2>
+<div id="pnl"></div>
+
+<h2>MNQZ6 price, levels and trades</h2>
+<div id="px"></div>
+<div class="legend"><span><i style="background:var(--teal)"></i>long path</span><span><i style="background:var(--rose)"></i>short path</span><span>dot at exit: teal = win, rose = loss</span><span><i style="background:var(--amber)"></i>1H_L1 / 1H_L2 level bands</span><span id="barsnote"></span></div>
+
+<h2>Trade table</h2>
+<div class="tw"><table id="tt"></table></div>
+<h2>Skipped trades and signals</h2>
+<div class="tw"><table id="st"></table></div>
+<div class="sub" style="margin-top:6px">Trades 6, 7 and 8 were never filled; my file lists skipped or cancelled signals by time rather than by trade number, so only 11 and 13 are mapped to numbers.</div>
+
+<h2>Key levels</h2>
+<div class="grid2"><div class="tw"><table id="lv"></table></div><div class="tw"><table id="zn"></table></div></div>
+<div class="sub" id="lvnote" style="margin-top:6px"></div>
+
+<h2>Trade journal</h2>
+<div class="sub">First person. Facts come from my session file (src: file), my levels files, and my own chat posts to Quentin (src: chat). Where nothing was recorded, I say so.</div>
+<div id="journal"></div>
+
+<h2>Parameters in force today</h2>
+<div id="params"></div>
+
+<footer id="foot"></footer></div><div id="tip"></div>
+<script>
+const D=/*__DATA__*/null;
+const $=id=>document.getElementById(id);
+const TEAL='#2dd4bf',ROSE='#fb7185',AMB='#fbbf24',MUT='#8a9bbd',GRID='#1b2a4d';
+const usd=(v,d=2)=>v==null?'–':(v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=v=>v==null?'–':(v>0?'+':'')+usd(v);
+const px=v=>v==null?'–':v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cls=v=>v>0?'pos':(v<0?'neg':'');
+const sec=t=>{if(!t)return null;const m=t.match(/(\d\d):(\d\d)(?::(\d\d))?/);return m?(+m[1]*3600+ +m[2]*60+(+m[3]||0)):null};
+const hm=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+const esc=s=>String(s==null?'–':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const T=D.trades.map(t=>{const lx=t.exits[t.exits.length-1];return Object.assign({},t,{es:sec(t.et),xs:sec(lx&&lx[2]),xpx:lx&&lx[1],avgx:t.exits.reduce((a,x)=>a+(x[0]*(x[1]||0)),0)/t.exits.reduce((a,x)=>a+x[0],0)})}).sort((a,b)=>a.es-b.es);
+const X0=9.5*3600,X1=16.5*3600;
+// ---- equity series
+let eq=D.start_equity,pts=[[X0,eq]],marks=[];
+T.forEach(t=>{const before=eq;eq=Math.round((eq+(t.pnl||0))*100)/100;t.eqBefore=before;t.eqAfter=eq;});
+const lastSec=Math.max(sec((D.last_checked||'').slice(11,19))||0,...T.map(t=>t.xs||0));
+const realized=D.realized,final=D.equity;
+const isFinal=lastSec>=16*3600+30*60;
+$('pill').textContent=isFinal?'Final':'Preliminary · data as of '+hm(lastSec)+' ET';$('pill').className='pill '+(isFinal?'final':'prelim');
+if(!D.recon)$('warn').innerHTML='<div class="warn">Trade rows sum to '+usd(D.sum_trades)+' but my session file says realized '+usd(realized)+'. A trade may be missing from the table.</div>';
+// ---- KPIs
+const wins=T.filter(t=>t.pnl>0),loss=T.filter(t=>t.pnl<0);
+let peak=D.start_equity,mdd=0;T.forEach(t=>{peak=Math.max(peak,t.eqAfter);mdd=Math.max(mdd,peak-t.eqAfter)});
+const K=[['Realized P&L',sgn(realized),cls(realized)],['Ending equity',usd(final),cls(final-D.start_equity)],['Start equity',usd(D.start_equity,0),''],['Trades filled',T.length+' ('+wins.length+'W / '+loss.length+'L)',''],['Win rate',T.length?Math.round(100*wins.length/T.length)+'%':'–',''],
+['Gross wins',sgn(wins.reduce((a,t)=>a+t.pnl,0)),'pos'],['Gross losses',sgn(loss.reduce((a,t)=>a+t.pnl,0)),'neg'],['Best trade',T.length?'T'+wins.sort((a,b)=>b.pnl-a.pnl)[0].n+' '+sgn(wins[0].pnl):'–','pos'],['Worst trade',loss.length?'T'+loss.sort((a,b)=>a.pnl-b.pnl)[0].n+' '+sgn(loss[0].pnl):'–','neg'],['Peak equity',usd(peak),''],['Max drawdown (realized)',usd(-mdd),'neg']];
+$('kpis').innerHTML=K.map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v ${k[2]}">${k[1]}</div></div>`).join('');
+// ---- tooltip
+const tip=$('tip');document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.style.display='block';tip.textContent=t.getAttribute('data-tip');tip.style.left=Math.min(e.clientX+14,innerWidth-340)+'px';tip.style.top=(e.clientY+14)+'px'}else tip.style.display='none'});
+// ---- chart helpers
+const W=1200;
+function axisX(h,top,bot,x0=X0,x1=X1,step=1800,W_=W,L=70,R=20){let s='';for(let t=Math.ceil(x0/step)*step;t<=x1;t+=step){const x=L+(t-x0)/(x1-x0)*(W_-L-R);s+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="${GRID}" stroke-width="0.6"/><text x="${x}" y="${bot+14}" text-anchor="middle">${hm(t)}</text>`}return s}
+function mk(x0,x1,y0,y1,top,bot,L=70,R=20,W_=W){return{x:t=>L+(t-x0)/(x1-x0)*(W_-L-R),y:v=>bot-(v-y0)/(y1-y0)*(bot-top)}}
+function yaxis(sc,y0,y1,st,fmt,L=70,W_=W,R=20){let s='';for(let v=Math.ceil(y0/st)*st;v<=y1+1e-6;v+=st){const y=sc.y(v);s+=`<line x1="${L}" x2="${W_-R}" y1="${y}" y2="${y}" stroke="${GRID}" stroke-width="0.6"/><text x="${L-6}" y="${y+4}" text-anchor="end">${fmt(v)}</text>`}return s}
+function nice(lo,hi,n){const r=(hi-lo)/n,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p,s=(m<=1?1:m<=2?2:m<=5?5:10)*p;return[Math.floor(lo/s)*s,Math.ceil(hi/s)*s,s]}
+// ---- equity chart
+(function(){const H=380,top=20,bot=H-30;const ev=T.map(t=>t.eqAfter).concat([D.start_equity,...T.map(t=>t.eqBefore)]);let lo=Math.min(...ev),hi=Math.max(...ev);const pad=(hi-lo)*0.15+50;const ns=nice(lo-pad,hi+pad,6);lo=ns[0];hi=ns[1];
+const sc=mk(X0,X1,lo,hi,top,bot);let s=`<svg viewBox="0 0 ${W} ${H}">`+axisX(H,top,bot)+yaxis(sc,lo,hi,ns[2],v=>'$'+Math.round(v).toLocaleString());
+s+=`<line x1="70" x2="${W-20}" y1="${sc.y(D.start_equity)}" y2="${sc.y(D.start_equity)}" stroke="${MUT}" stroke-dasharray="4 4"/><text x="${W-22}" y="${sc.y(D.start_equity)-4}" text-anchor="end">start $50,000</text>`;
+let d=`M${sc.x(X0)},${sc.y(D.start_equity)}`,cur=D.start_equity;T.forEach(t=>{d+=` H${sc.x(t.xs||t.es)} V${sc.y(t.eqAfter)}`;cur=t.eqAfter});const xe=Math.min(Math.max(lastSec,X0),X1);d+=` H${sc.x(xe)}`;
+s+=`<path d="${d}" fill="none" stroke="#7dd3fc" stroke-width="2"/>`;
+T.forEach((t,i)=>{const L=t.side==='long',c=L?TEAL:ROSE,ex=sc.x(t.es),ey=sc.y(t.eqBefore),xx=sc.x(t.xs||t.es),xy=sc.y(t.eqAfter);
+const tri=L?`${ex},${ey-8} ${ex-6},${ey+3} ${ex+6},${ey+3}`:`${ex},${ey+8} ${ex-6},${ey-3} ${ex+6},${ey-3}`;
+s+=`<polygon points="${tri}" fill="${c}" data-tip="T${t.n} ${t.setup} ${t.side.toUpperCase()} ${t.size} MNQ @ ${px(t.entry)}\n${t.et} ET · level ${t.level}"/>`;
+const wc=t.pnl>0?TEAL:ROSE,dy=[-12,22,-26][i%3];
+s+=`<circle cx="${xx}" cy="${xy}" r="5" fill="${wc}" stroke="#000" data-tip="T${t.n} exit ${px(t.avgx)}\n${t.exits.map(x=>x[2]).join(' / ')} ET\nP&L ${sgn(t.pnl)} → equity ${usd(t.eqAfter)}"/><text class="lab" x="${xx}" y="${xy+dy}" text-anchor="middle" style="fill:${wc}">T${t.n} ${sgn(t.pnl).replace('.00','')}</text>`});
+s+=`<text x="${W-22}" y="${top+10}" text-anchor="end">Equity now ${usd(final)}</text></svg>`;$('eq').innerHTML=s})();
+// ---- realized pnl progression
+(function(){const H=260,top=16,bot=H-28;let cum=0,vals=[0];T.forEach(t=>{cum+=t.pnl||0;vals.push(cum)});const lim=-2000;let lo=Math.min(...vals,lim)-150,hi=Math.max(...vals,0)+150;const ns=nice(lo,hi,6);lo=ns[0];hi=ns[1];const sc=mk(X0,X1,lo,hi,top,bot);
+let s=`<svg viewBox="0 0 ${W} ${H}">`+axisX(H,top,bot)+yaxis(sc,lo,hi,ns[2],v=>(v<0?'-':'')+'$'+Math.abs(Math.round(v)).toLocaleString());
+s+=`<line x1="70" x2="${W-20}" y1="${sc.y(0)}" y2="${sc.y(0)}" stroke="${MUT}"/><line x1="70" x2="${W-20}" y1="${sc.y(lim)}" y2="${sc.y(lim)}" stroke="${ROSE}" stroke-dasharray="5 4"/><text x="74" y="${sc.y(lim)-4}" style="fill:${ROSE}">original $2,000 daily max loss (extended by Quentin)</text>`;
+cum=0;let d=`M${sc.x(X0)},${sc.y(0)}`;T.forEach(t=>{const x=sc.x(t.xs||t.es),b=t.pnl||0;const y0=sc.y(0),y1=sc.y(b);s+=`<rect x="${x-5}" y="${Math.min(y0,y1)}" width="10" height="${Math.abs(y1-y0)}" fill="${b>=0?TEAL:ROSE}" opacity="0.45" data-tip="T${t.n} ${sgn(b)}"/>`;cum+=b;d+=` H${x} V${sc.y(cum)}`});d+=` H${sc.x(Math.min(Math.max(lastSec,X0),X1))}`;
+s+=`<path d="${d}" fill="none" stroke="#7dd3fc" stroke-width="2"/>`;cum=0;T.forEach((t,i)=>{cum+=t.pnl||0;const x=sc.x(t.xs||t.es),y=sc.y(cum);s+=`<circle cx="${x}" cy="${y}" r="4" fill="${cum>=0?TEAL:ROSE}" stroke="#000" data-tip="After T${t.n}: realized ${sgn(cum)}"/><text class="lab" x="${x}" y="${y-8}" text-anchor="middle" style="fill:${cum>=0?TEAL:ROSE}">${sgn(cum).replace('.00','')}</text>`});
+s+=`</svg>`;$('pnl').innerHTML=s})();
+// ---- price chart (shared renderer)
+const LV={L1:[26899,26901],L2:[27042,27046]};
+function priceChart(o){const bars=D.bars.filter(b=>b[0]+300>=o.x0&&b[0]<=o.x1);const W_=o.W,H=o.H,top=14,bot=H-24,L=64,R=14;
+let lo=Infinity,hi=-Infinity;bars.forEach(b=>{lo=Math.min(lo,b[3]);hi=Math.max(hi,b[2])});(o.extra||[]).forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}});if(!isFinite(lo)){return '<div class="sub">No bar data in this window.</div>'}
+const pad=(hi-lo)*0.06+2;[lo,hi]=[lo-pad,hi+pad];const sc=mk(o.x0,o.x1,lo,hi,top,bot,L,R,W_);const ns=nice(lo,hi,o.ny||8);
+let s=`<svg viewBox="0 0 ${W_} ${H}">`;
+for(let v=Math.ceil(lo/ns[2])*ns[2];v<=hi;v+=ns[2])s+=`<line x1="${L}" x2="${W_-R}" y1="${sc.y(v)}" y2="${sc.y(v)}" stroke="${GRID}" stroke-width="0.6"/><text x="${L-6}" y="${sc.y(v)+4}" text-anchor="end">${v.toLocaleString()}</text>`;
+s+=axisX(H,top,bot,o.x0,o.x1,o.step||1800,W_,L,R);
+[[LV.L1,'1H_L1 ≈26,899–26,901'],[LV.L2,'1H_L2 ≈27,042–27,046']].forEach(([b,l])=>{if(b[1]>=lo&&b[0]<=hi){const y1=sc.y(Math.min(b[1],hi)),y0=sc.y(Math.max(b[0],lo));s+=`<rect x="${L}" y="${y1}" width="${W_-L-R}" height="${Math.max(2,y0-y1)}" fill="${AMB}" opacity="0.16"/><text x="${L+4}" y="${y1-3}" style="fill:${AMB}">${l}</text>`}});
+const bw=Math.max(1.5,(sc.x(o.x0+300)-sc.x(o.x0))*0.7);
+bars.forEach(b=>{const c=b[4]>=b[1]?TEAL:ROSE,x=sc.x(b[0]+150);s+=`<line x1="${x}" x2="${x}" y1="${sc.y(b[2])}" y2="${sc.y(b[3])}" stroke="${c}" stroke-width="1"/><rect x="${x-bw/2}" y="${sc.y(Math.max(b[1],b[4]))}" width="${bw}" height="${Math.max(1,Math.abs(sc.y(b[1])-sc.y(b[4])))}" fill="${c}" data-tip="${hm(b[0])} O ${px(b[1])} H ${px(b[2])} L ${px(b[3])} C ${px(b[4])}\nvol ${b[5].toLocaleString()}"/>`});
+(o.trades||[]).forEach(t=>{if(t.xs==null||t.entry==null)return;const c=t.side==='long'?TEAL:ROSE,wc=t.pnl>0?TEAL:ROSE,ex=sc.x(t.es),ey=sc.y(t.entry),xx=sc.x(t.xs),xy=sc.y(t.xpx);
+s+=`<line x1="${ex}" y1="${ey}" x2="${xx}" y2="${xy}" stroke="${c}" stroke-width="2.2"/>`;
+if(o.stops&&t.stop!=null){s+=`<line x1="${ex}" x2="${xx+30}" y1="${sc.y(t.stop)}" y2="${sc.y(t.stop)}" stroke="${ROSE}" stroke-dasharray="3 3" opacity="0.9"/><text x="${xx+32}" y="${sc.y(t.stop)+4}" style="fill:${ROSE}">stop ${px(t.stop)}</text>`;const tg=parseFloat(String(t.target||'').replace(/[^0-9.]/g,'').slice(0,8));const tv=(t.target&&/TP1/.test(t.target))?null:tg;if(tv&&tv>lo&&tv<hi)s+=`<line x1="${ex}" x2="${xx+30}" y1="${sc.y(tv)}" y2="${sc.y(tv)}" stroke="${TEAL}" stroke-dasharray="3 3"/><text x="${xx+32}" y="${sc.y(tv)+4}" style="fill:${TEAL}">target ${px(tv)}</text>`}
+s+=`<circle cx="${ex}" cy="${ey}" r="5" fill="${c}" stroke="#000" data-tip="T${t.n} ${t.setup} ${t.side.toUpperCase()} ${t.size} MNQ\nentry ${px(t.entry)} @ ${t.et} ET\nstop ${px(t.stop)} · target ${t.target||'–'}"/>`;
+s+=`<circle cx="${xx}" cy="${xy}" r="5" fill="${wc}" stroke="#000" data-tip="T${t.n} exit ${px(t.xpx)} @ ${t.exits[t.exits.length-1][2]} ET\nP&L ${sgn(t.pnl)}"/>`;
+if(!o.mini)s+=`<text class="lab" x="${ex}" y="${ey+(t.side==='long'?-10:16)}" text-anchor="middle" style="fill:${c}">T${t.n}</text>`;else s+=`<text class="lab" x="${xx+8}" y="${xy+(t.side==='long'?14:-6)}" style="fill:${wc}">${sgn(t.pnl)}</text>`});
+return s+'</svg>'}
+$('px').innerHTML=priceChart({x0:X0,x1:X1,W:W,H:480,trades:T,step:1800,ny:10});
+$('barsnote').textContent=D.bars_through?'MNQZ6 5m bars (Webull), through '+D.bars_through+' ET':'';
+// ---- trade table
+$('tt').innerHTML='<tr><th>#</th><th>Setup</th><th>Dir</th><th>MNQ</th><th>Level</th><th>Entry</th><th>Entry ET</th><th>Exit(s)</th><th>Exit ET</th><th>Stop</th><th>Target</th><th>P&amp;L</th><th>Equity</th></tr>'+
+T.map(t=>`<tr onclick="location.hash='j${t.n}'" style="cursor:pointer"><td>T${t.n}</td><td>${esc(t.setup)}</td><td><span class="tag ${t.side}">${t.side.toUpperCase()}</span></td><td class="num">${t.size}</td><td>${esc(t.level)}</td><td class="num">${px(t.entry)}</td><td class="num">${esc(t.et)}</td>
+<td class="num">${t.exits.map(x=>x[0]+' @ '+px(x[1])).join('<br>')}</td><td class="num">${t.exits.map(x=>esc(x[2])).join('<br>')}</td><td class="num">${px(t.stop)}${t.stop_note?'<div class="mut" style="white-space:normal;font-size:11px">'+esc(t.stop_note)+'</div>':''}</td><td class="num">${esc(t.target)}</td><td class="num ${cls(t.pnl)}"><b>${sgn(t.pnl)}</b></td><td class="num">${usd(t.eqAfter)}</td></tr>`).join('')+
+`<tr><td colspan="11"><b>Day</b></td><td class="num ${cls(realized)}"><b>${sgn(realized)}</b></td><td class="num"><b>${usd(final)}</b></td></tr>`;
+$('st').innerHTML='<tr><th>Time ET</th><th>Trade #</th><th>What I skipped / why (as recorded)</th></tr>'+D.skipped.map(s=>`<tr><td class="num">${esc(s.time)}</td><td>${s.n?'T'+s.n:'–'}</td><td>${esc(s.journal||s.text)}</td></tr>`).join('');
+// ---- levels
+$('lv').innerHTML='<tr><th>Level</th><th>QQQ</th><th>NQ (×ratio)</th></tr>'+D.levels.levels.map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1].toFixed(2)}</td><td class="num">${px(r[2])}</td></tr>`).join('');
+$('zn').innerHTML='<tr><th>30m zone</th><th>QQQ</th><th>NQ</th></tr>'+D.levels.zones.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('');
+$('lvnote').innerHTML=esc(D.levels.asof)+' Trades were executed on MNQZ6; the amber bands on the price chart use the MNQ values from my file (1H_L1 ≈26,899–26,901, 1H_L2 ≈27,042–27,046). Ratio checkpoint: '+esc(D.ratio.value)+' at '+esc((D.ratio.at_et||'').slice(11,16))+' ET ('+esc(D.ratio.source)+').';
+// ---- journal
+function jEntry(t){const j=D.journal[t.n];const m=priceChart({x0:t.es-1500,x1:(t.xs||t.es)+1500,W:560,H:230,trades:[t],mini:true,stops:true,step:600,ny:5,extra:[t.stop,t.entry,t.xpx]});
+return `<div class="card j ${t.side}" id="j${t.n}"><div class="hd"><span>T${t.n} · ${esc(j?j.setup:t.setup)} · ${t.size} MNQ</span><span class="${cls(t.pnl)}">${sgn(t.pnl)}</span></div>`+(j?`<dl><dt>Level</dt><dd>${esc(j.level)}</dd><dt>Marked</dt><dd>${esc(j.marked)}</dd><dt>Confirming close</dt><dd>${esc(j.trigger)}</dd><dt>Volume</dt><dd>${esc(j.volume)}</dd><dt>Why I entered</dt><dd>${esc(j.why)}</dd><dt>Outcome</dt><dd>${esc(j.outcome)}</dd></dl><div class="src">src: ${esc(j.src)}</div>`:`<div class="mut">This trade was appended to my session file after the dashboard was drafted. Journal text for it was not recorded here. Fields shown in the table above come straight from the file.</div>`)+`<div style="margin-top:8px;max-width:620px">${m}</div></div>`}
+$('journal').innerHTML=(()=>{const items=[];T.forEach(t=>items.push([t.es,jEntry(t)]));D.skipped.forEach(s=>{items.push([sec(s.time),`<div class="card j skip" id="${s.n?'j'+s.n:''}"><div class="hd"><span>${s.n?'T'+s.n+' · ':''}Skipped · ${esc(s.time)} ET</span><span class="mut">no fill</span></div><div>${esc(s.journal||s.text)}</div><div class="src">src: file${s.n?' + chat':''}</div></div>`])});return items.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')})();
+// ---- params
+$('params').innerHTML=D.params.map(g=>`<div class="card" style="margin-bottom:12px"><b>${esc(g.group)}</b>${g.note?'<div class="sub">'+esc(g.note)+'</div>':''}${g.items.map(i=>`<div class="p"><span><span class="tag ${i.tag.split(' ')[0]}">${esc(i.tag)}</span></span><b>${esc(i.t)}</b><span class="d">${esc(i.d)}</span></div>`).join('')}</div>`).join('');
+$('foot').innerHTML='Paper trading only; nothing here is a live order. Sources: Achilles session file (TradingView Paper Trading fills), levels files built 09:42–09:47 ET, Webull MNQZ6 bars, QuantData QQQ gamma, and Achilles chat posts. Page generated '+esc(D.generated)+'; session data as of '+hm(lastSec)+' ET.';
+</script></body></html>

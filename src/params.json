@@ -1,0 +1,53 @@
+[
+ {"group":"Sophia's strategy rules (Wall Street Sophia, @wallst_Sophia)","note":"Citations are to the extracted rulebook; IX = IXtqyV3eXZ0, S8 = S82FKrHq3_M, MY = MyhCR6a09-M, others from her channel.","items":[
+  {"tag":"Sophia","t":"Key levels on QQQ only","d":"1-hour levels where price clearly displaced before (ideally several reactions); never lower than the hourly. NQ levels are never marked; NQ is used only for entry. (IX 2:21-3:00, IX 8:56-9:13)"},
+  {"tag":"Sophia","t":"30-minute supply/demand zones","d":"Zones, not lines, on the QQQ 30-minute chart; about a dollar tall is good. Supply pairs with resistance, demand with support. (MY 11:26-12:10, MY 16:16-16:38)"},
+  {"tag":"Sophia","t":"Prior-day and pre-market high/low","d":"PDH/PDL and PM high/low are added; only levels near current price matter. (QN 2:35, CS 3:26, WA 9:35)"},
+  {"tag":"Sophia","t":"Mapping QQQ to NQ with the live ratio","d":"Levels are converted with the QQQ-to-NQ ratio. Today's ratio: 41.1297 = NQZ6 27,206.50 / QQQ 661.48 at the 09:41 ET 1-minute bar (41.1317 at 09:45 ET). Later the watcher used MNQZ6 1-minute bars directly (ratio = MNQ close / QQQ 5m close). Her own converter formula is not published. (WA 17:13-18:48)"},
+  {"tag":"Sophia","t":"BOUNCE","d":"Price trades down into support/demand, taps it, a strong-bodied close back above holds; target the next level up. (QN 4:13, MY 24:11)"},
+  {"tag":"Sophia","t":"REJECT","d":"Price trades up into resistance/supply, fails (wick or fake breakout), a strong-bodied close back below; target the next level down. (CS 1:53, MY 26:08)"},
+  {"tag":"Sophia","t":"BREAK","d":"A close through a level that holds; target the next level. She prefers a retest; no breaks above all-time highs because there is no target. (CS 1:14-1:34, MY 30:55)"},
+  {"tag":"Sophia","t":"Volume veto","d":"Skip a bounce if sellers are still clearly in control at the level, and skip a reject if buyers still are. She states no numeric threshold. (IX 5:50, IX 6:08)"},
+  {"tag":"Sophia","t":"No chop trading","d":"Sit out the middle between levels until there is a clear tap or break. (MY 28:30, WA 48:39)"},
+  {"tag":"Sophia","t":"Gamma is background only","d":"QuantData QQQ gamma by strike: call wall = resistance, put wall = support. Negative net gamma = expansion, breakouts tend to hold; positive = range-bound, breakouts fail more. Never a signal on its own. (S8 3:51-5:50, G3-G5)"},
+  {"tag":"Sophia","t":"No ICT","d":"No FVG, order blocks, OTE, SMT or IFVG. Her word 'displacement' only means a strong-bodied close off a level."}
+ ]},
+ {"group":"Quentin's setup decisions (agreed before go-live)","items":[
+  {"tag":"Standard","t":"Trigger","d":"A QQQ 5-minute close OR an NQ/MNQ 1-minute close."},
+  {"tag":"Standard","t":"Stop","d":"Just past the level, mapped to NQ/MNQ."},
+  {"tag":"Standard","t":"Exits","d":"Partials plus a runner, unless price is running fast to full target, then hold full size."},
+  {"tag":"Standard","t":"Breaks","d":"A retest is preferred, not required. Positive gamma counts against a breakout but does not block it."},
+  {"tag":"Standard","t":"Own levels","d":"I mark my own QQQ levels before the open (done 09:42-09:47 ET on Dec 4). Entries are allowed within the first five minutes after 9:30. No daily trade cap."}
+ ]},
+ {"group":"Standard risk rules","items":[
+  {"tag":"Standard","t":"Risk per trade","d":"$150 max risk; size = $150 / (stop points x point value). MNQ $2/pt default, NQ $20/pt. SUPERSEDED today: Quentin removed the per-trade cap."},
+  {"tag":"Standard","t":"Daily limits","d":"$2,000 max daily loss stops the day; $3,000 daily profit goal stops new entries and lets a runner finish. The loss limit was extended today (see changes)."},
+  {"tag":"Standard","t":"Break-even","d":"Move the stop to break-even at about +$50 open profit (from the actual contract count)."},
+  {"tag":"Standard","t":"Positions and hours","d":"One position at a time. New York session only; no new entries after 3:30 PM ET and flat by 3:45 PM ET. SUPERSEDED today: see changes."},
+  {"tag":"Hard rule","t":"Paper only","d":"TradingView built-in Paper Trading on a $50k account. No live broker, no Topstep orders, Webull sandbox/paper only, no secrets touched."}
+ ]},
+ {"group":"Quentin's changes today (Fri Dec 4, 2026)","items":[
+  {"tag":"Today","t":"Go-live and hours","d":"Approved at 9:39 AM ET: paper trade now with a $50k account until 4:00 PM. File limits: no new entries after 3:50 PM, flatten alert 3:55, flat by 4:00."},
+  {"tag":"Today","t":"No per-trade risk cap","d":"'no risk per trade': the $150 cap is gone. 'do what u need to hit goal': sizing is my call, default 5 MNQ ($10/pt)."},
+  {"tag":"Today","t":"1-minute scanning","d":"'scan every 1 min for a setup', and 'make sure u look at current price bars so dont miss shit'."},
+  {"tag":"Today","t":"Loss limit extended","d":"'extend the loss limit' / 'however much u need'. The day closed at -$2,141.50, past the original $2,000 line, with trading continuing under the extension (file note 16:01)."},
+  {"tag":"Today","t":"3:23 PM ET call: trade until 4:30, 15 MNQ","d":"For today only: trade until 4:30 PM (no entries after 4:20, flat by 4:30), default 15 MNQ ($30/pt), wider stops and targets, any confirmed setup at market with no retest required; structure stops, the 30-point minimum stop and volume filters kept; break-even at +10 points; scale lock and tighten to 15 contracts; guards at least +/-30. (file rules_update 15:26)"},
+  {"tag":"Today","t":"Post-close filter","d":"From 4:01 PM: only setups with confirming-bar volume at least 1.5x average and reward-to-risk of at least 2."}
+ ]},
+ {"group":"Filters I added during the session (recorded in my file)","items":[
+  {"tag":"Filter","t":"Max-chase +/-15","d":"Market entry only while live price is within 15 points of the confirming close; a retest limit only when price is already past it. (12:51)"},
+  {"tag":"Filter","t":"Marginal-break filter","d":"Avoid a break less than 0.10 QQQ past the level unless volume is strong."},
+  {"tag":"Filter","t":"Stop size","d":"Prefer stops under 80 MNQ points; only send setups with a stop of at least 30 points (12:31)."},
+  {"tag":"Filter","t":"Guard bands","d":"Abort guard of at least +/-25 points (12:31), +/-30 from 3:26 PM; entry range at least +/-30 from the confirming close with the stop outside it, because execution lags 2-3 minutes (15:37)."},
+  {"tag":"Filter","t":"Weak-level volume rule","d":"Skip BOUNCE/REJECT at levels I flagged weak (S30_DEMAND_B, S30_DEMAND_E) unless volume strongly confirms (applied as at least 1.5x average)."},
+  {"tag":"Filter","t":"Contested 1H_L2 rule","d":"After 1H_L2 failed twice (11:32-11:45), a BREAK through it needs a clean close (at least 0.20 QQQ past) AND strong volume; from 14:33, any setup there needs confirming-bar volume at least 1.5x average."},
+  {"tag":"Filter","t":"Trailing lock","d":"Once open profit reaches +$400 or 60% of the way to target, lock the higher of half the open profit and TP1; within 10 points of the target, keep the stop within 15 points of price. Only move the stop when the new stop is at least 20 points better and at least 25 points from price."},
+  {"tag":"Filter","t":"Break-even trigger","d":"Signalled on a 1-minute close past entry plus a buffer (formula entry +/- 50/(qty x 2) points; +10 points at 15 contracts)."},
+  {"tag":"Filter","t":"Structure exit","d":"Exit at market if a 1-minute close breaks the trade's structure (for example back above 27,046 on the 1H_L2 short)."}
+ ]},
+ {"group":"Data sources and chart layout","items":[
+  {"tag":"Data","t":"QuantData","d":"QQQ gamma by strike (net GEX, call/put walls), per 1% move, read-only. 09:42 ET: 0DTE net -184.6M, 5-day -588.4M; last refresh in my file 15:45 ET: 0DTE net -1,113.3M, 5-day -588.4M, regime NEGATIVE, walls 653 / 654 (0DTE)."},
+  {"tag":"Data","t":"Webull","d":"QQQ spot and 1h/30m/5m bars, NQZ6/MNQZ6 futures bars and snapshots, order-flow candles. Read-only, sandbox/paper. The price chart on this page uses MNQZ6 5-minute bars from Webull."},
+  {"tag":"Chart","t":"TradingView layout","d":"Achilles Grok (formerly Perseus's GammaDesk), https://www.tradingview.com/chart/bVzmkrKM/. Not the GROK layout (Odysseus's chart); Odysseus's drawings and Perseus's drawings were not altered. Paper tickets were placed on TradingView Paper Trading."}
+ ]}
+]
